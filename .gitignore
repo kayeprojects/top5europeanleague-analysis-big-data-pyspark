@@ -11,6 +11,13 @@ laporan_ringkas.md
 *.pdf
 *.pptx
 
+# Generated notebook builder
+src/epl_bigdata/build_colab_notebook.py
+src/epl_bigdata/academic_report.py
+
+# Generated/auxiliary test script
+tests/test_pipeline.py
+
 # Raw, dirty, and Spark-generated benchmark datasets
 data/raw_seasons/
 data/bench_csv/
