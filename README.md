@@ -1,23 +1,36 @@
-# EPL Big Data Project
+# Analisis Big Data Top-5 Liga Eropa (2021/22–2025/26 · Pasca-COVID)
 
-Descriptive analysis of English Premier League match outcomes and goal trends, 2000/01–2024/25.
+Pipeline **PySpark Big Data** end-to-end untuk menganalisis **8.907 pertandingan terverifikasi pasca-COVID** lintas **Top-5 Liga Eropa** (**Premier League, La Liga, Serie A, Bundesliga, Ligue 1**) pada periode **2021/22–2025/26** (bebas distorsi stadion kosong akibat pandemi), dengan harmonisasi **25 file CSV yang mengalami *schema drift* (`105–132` kolom)** menjadi **24 atribut statistik bersih**.
 
-## Run
+## Mulai Cepat (Windows)
 
-Recommended for class collaboration: upload pipeline.py to Google Colab, install requirements.txt, then run the script. It downloads season CSVs if data/epl_original.csv is absent. Outputs are written under this project’s data/ directory.
+Menjalankan bootstrap otomatis untuk Java 17 (`runtime/jdk`), Hadoop 3.3.5 (`runtime/hadoop`), dan PySpark tanpa perlu mengatur *environment variable* secara manual:
 
-Local execution requires Java 17 and PySpark. This project was run locally with a project-local Java 17 runtime and PySpark 4.0.1. Windows Spark may also require Hadoop winutils.exe; Colab avoids that setup.
+```powershell
+.\run.ps1
+```
 
-## Outputs
+Atau jalankan langsung dengan Python:
 
-- data/epl_original.csv: 9,500 real match rows, 380 per season.
-- data/epl_dirty.csv: seeded data-quality simulation.
-- data/bench_csv/ and data/bench_parquet/: clean comparison data.
-- data/scaled_csv/ and data/scaled_parquet/: 5× synthetic benchmark only (47,270 rows).
-- data/season_summary.csv: real-data season aggregations.
-- data/storage_benchmark_real.csv and data/storage_benchmark_scaled.csv: measured sizes and query times.
-- data/trend_avg_goals.png and data/trend_match_results.png: charts.
-- laporan_ringkas.md: methods, results, and limitations.
+```powershell
+python -u pipeline.py
+```
 
-Source: [Football-Data.co.uk EPL data](https://www.football-data.co.uk/englandm/premier-league). Coursework use; no commercial redistribution.
+Verifikasi integritas data dan seluruh kontrak pengujian:
 
+```powershell
+python -m pytest tests/ -v
+```
+
+## Keluaran & Artefak Proyek
+
+| Komponen | Lokasi | Fungsi |
+|---|---|---|
+| **Dashboard Interaktif Offline** | `outputs/EPL_Analytics_Dashboard.html` | Dashboard HTML5 offline (filter liga, pencarian klub, tab `1`–`5`, mode presentasi `P`) |
+| **Grafik Resolusi Tinggi (300 DPI)** | `outputs/charts/*.png` | 6 grafik visualisasi PNG hasil agregasi analitik |
+| **Notebook Interaktif** | `notebooks/EPL_home_advantage_pipeline.ipynb` | Notebook eksekusi bertahap mulai dari ingesti hingga analitik deskriptif |
+| **Dataset & Ringkasan Metrik** | `data/euro5_original.csv`, `data/executive_metrics.json`, `data/*.csv` | Dataset terharmonisasi, audit *schema drift*, hasil benchmark storage, dan ringkasan statistik |
+
+> Catatan: Folder `outputs/` diabaikan oleh `.gitignore` dan dibuat secara lokal saat menjalankan `pipeline.py`.
+
+Sumber data: [Football-Data.co.uk](https://www.football-data.co.uk/). Hanya untuk keperluan tugas akademik.
