@@ -1,0 +1,26 @@
+League,LeagueCode,Season,rows,raw_columns,has_referee
+Premier League,E0,2021/22,380,106,True
+Premier League,E0,2022/23,380,106,True
+Premier League,E0,2023/24,380,106,True
+Premier League,E0,2024/25,380,120,True
+Premier League,E0,2025/26,380,132,True
+La Liga,SP1,2021/22,380,105,False
+La Liga,SP1,2022/23,380,105,False
+La Liga,SP1,2023/24,380,105,False
+La Liga,SP1,2024/25,380,119,False
+La Liga,SP1,2025/26,380,131,False
+Serie A,I1,2021/22,380,105,False
+Serie A,I1,2022/23,380,105,False
+Serie A,I1,2023/24,380,105,False
+Serie A,I1,2024/25,380,119,False
+Serie A,I1,2025/26,380,131,False
+Bundesliga,D1,2021/22,306,105,False
+Bundesliga,D1,2022/23,306,105,False
+Bundesliga,D1,2023/24,306,105,False
+Bundesliga,D1,2024/25,306,119,False
+Bundesliga,D1,2025/26,306,131,False
+Ligue 1,F1,2021/22,380,105,False
+Ligue 1,F1,2022/23,380,105,False
+Ligue 1,F1,2023/24,306,105,False
+Ligue 1,F1,2024/25,306,119,False
+Ligue 1,F1,2025/26,306,131,False

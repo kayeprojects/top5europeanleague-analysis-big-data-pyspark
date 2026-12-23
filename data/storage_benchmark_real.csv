@@ -1,3 +1,4 @@
-format,size_MB,median_query_seconds
-CSV,0.4263896942138672,0.629297100007534
-Parquet,0.07623863220214844,0.473026700085029
+format,size_MB,median_query_seconds,filtered_query_seconds,size_reduction_vs_csv_pct,agg_speedup_vs_csv_pct,filter_speedup_vs_csv_pct
+CSV,0.7599,0.4815,0.4859,0.0,0.0,0.0
+Parquet,0.1514,0.4058,0.4455,80.08,15.72,8.31
+Parquet (League/Season),0.2708,0.583,0.2558,64.36,-21.08,47.36
