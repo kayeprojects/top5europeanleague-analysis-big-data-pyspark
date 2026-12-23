@@ -1,23 +1,33 @@
-# Local Java/Python runtimes, build artifacts, reports, and raw/scaled datasets
+# Local Java/Python runtimes, dependencies, build artifacts, presentation & docs
 runtime/
+node_modules/
 .deck_build/
 .chart-data-*/
 outputs/
+presentation/
+docs/
 laporan_ringkas.md
 *.docx
 *.pdf
 *.pptx
 
+# Raw, dirty, and Spark-generated benchmark datasets
 data/raw_seasons/
 data/bench_csv/
 data/bench_parquet/
+data/bench_parquet_part/
 data/scaled_csv/
 data/scaled_parquet/
-data/epl_dirty.csv
-data/epl_original.csv
+data/scaled_parquet_part/
+data/euro5_dirty.csv
 
+# Duplicate generated dashboard (outputs/EPL_Analytics_Dashboard.html)
+data/home_advantage_trends.html
+
+# Python / Jupyter / test caches & env
 __pycache__/
 *.pyc
+.pytest_cache/
 .ipynb_checkpoints/
 .env
 .env.*
